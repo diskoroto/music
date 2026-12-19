@@ -1,254 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<title>Diskoroto · MiniCDs KPlay de K-pop en Bogotá</title>
-<meta name="description" content="Diskoroto es una tienda fanmade de K-pop en Bogotá. MiniCDs KPlay con chip NFC: acércalos al celular y abre tu álbum en Spotify. Envíos a toda Colombia.">
-<meta property="og:title" content="Diskoroto · MiniCDs KPlay de K-pop">
-<meta property="og:description" content="Tu álbum favorito, en tu llavero. MiniCDs KPlay con NFC, hechos por fans para fans desde Bogotá.">
-<meta property="og:type" content="website">
+
+<meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#19D3C5">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2319D3C5'/%3E%3Cstop offset='.5' stop-color='%232D5BFF'/%3E%3Cstop offset='1' stop-color='%238A4DFF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Cpath d='M20 16h13a16 16 0 0 1 0 32H20z' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M20 16h13a16 16 0 0 1 0 32H20z' fill='%23fff' clip-path='inset(0 50% 0 0)'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--t:#19D3C5;--b:#2D5BFF;--p:#8A4DFF;--n:#0E1033;--irid:conic-gradient(from 0deg,#19D3C5,#2D5BFF,#8A4DFF,#FF8AD8,#BFF5F0,#19D3C5);--grad:linear-gradient(135deg,#19D3C5,#2D5BFF 55%,#8A4DFF)}
-*{box-sizing:border-box;margin:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
-body{font-family:'DM Sans',system-ui,sans-serif;color:var(--n);font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.5;background:#F3EEFF}
-h1,h2,h3,.disp{font-family:'Orbitron','Michroma',sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
-h2{font-size:clamp(1.3rem,5.5vw,2.4rem);margin-bottom:.8rem}
-p{max-width:34em;margin-inline:auto}
-.s{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1.2rem 2.6rem 1.2rem 1.2rem;position:relative;overflow:hidden;gap:.9rem}
-.s:nth-of-type(3n+1){background:linear-gradient(160deg,#EAE3FF,#FFE3F3 55%,#DDF8FA)}
-.s:nth-of-type(3n+2){background:linear-gradient(160deg,#DDF8FA,#EAE3FF 60%,#FFE3F3)}
-.s:nth-of-type(3n){background:linear-gradient(160deg,#FFE3F3,#DDF8FA 55%,#EAE3FF)}
-.r{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;transition-delay:calc(var(--d,0)*.12s)}
-.in .r{opacity:1;transform:none}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lema{font-weight:700;font-size:clamp(1rem,4.2vw,1.3rem)}
-/* logo */
-.logo{width:clamp(70px,20vw,100px);height:auto}
-/* cd */
-.stage{position:relative;width:min(58vw,260px);aspect-ratio:1;display:grid;place-items:center;margin:.4rem 0}
-.cd{width:62%;aspect-ratio:1;border-radius:50%;background:var(--irid);position:relative;animation:spin 7s linear infinite;box-shadow:0 8px 30px rgba(45,91,255,.35),inset 0 0 0 3px rgba(255,255,255,.7)}
-.cd::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#F3EEFF;box-shadow:0 0 0 6px rgba(255,255,255,.55)}
-.cd::before{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.7) 50%,transparent 65%)}
-.wave{position:absolute;inset:0;margin:auto;width:62%;aspect-ratio:1;border-radius:50%;border:3px solid var(--t);opacity:0;animation:wave 3s ease-out infinite}
-.wave:nth-child(2){animation-delay:1s}.wave:nth-child(3){animation-delay:2s}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes wave{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.65);opacity:0}}
-.scroll{position:absolute;bottom:1rem;left:50%;translate:-50% 0;width:22px;height:36px;border:2px solid var(--n);border-radius:12px}
-.scroll::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:3px;background:var(--n);animation:dot 1.6s infinite}
-@keyframes dot{50%{transform:translateY(10px);opacity:.2}}
-/* glass */
-.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(8px);border-radius:18px;padding:1rem 1.2rem;border:2px solid transparent;background-image:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.7)),var(--irid);background-origin:border-box;background-clip:padding-box,border-box}
-.pill{display:inline-block;font-weight:700;font-size:.85rem;padding:.3rem .8rem;border-radius:99px;background:var(--n);color:#fff}
-.key{font-family:'Orbitron',sans-serif;font-size:clamp(1rem,4.6vw,1.5rem);text-transform:uppercase}
-.list{list-style:none;padding:0;display:grid;gap:.6rem;max-width:30em;text-align:left}
-.list li{padding-left:1.4rem;position:relative}
-.list li::before{content:"";position:absolute;left:0;top:.5em;width:.7rem;height:.7rem;border-radius:50%;background:var(--irid)}
-/* steps */
-.num{font-family:'Orbitron',sans-serif;font-weight:800;font-size:clamp(4.5rem,24vw,9rem);line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ill{position:relative;width:min(70vw,260px);height:min(40vh,210px);display:grid;place-items:center}
-.chipcd{width:110px;height:130px;border-radius:16px;background:rgba(255,255,255,.45);border:3px solid #fff;box-shadow:0 8px 24px rgba(45,91,255,.25);position:relative;display:grid;place-items:center;animation:float 3s ease-in-out infinite}
-.chipcd::before{content:"";width:46px;height:46px;border-radius:50%;background:var(--irid);animation:spin 6s linear infinite}
-.nfc{position:absolute;bottom:10px;right:10px;width:26px;height:26px;border-radius:6px;background:var(--n);display:grid;place-items:center;color:var(--t);font-size:.55rem;font-weight:700}
-@keyframes float{50%{transform:translateY(-8px)}}
-.phone{width:100px;height:190px;border-radius:20px;background:var(--n);border:4px solid #fff;box-shadow:0 8px 24px rgba(14,16,51,.35);position:relative}
-.phone::after{content:"";position:absolute;top:8px;left:50%;width:30px;height:5px;margin-left:-15px;border-radius:3px;background:#3a3d6b}
-.mini{position:absolute;width:62px;height:62px;border-radius:50%;background:var(--irid);right:6px;top:50%;margin-top:-31px;animation:approach 3s ease-in-out infinite;z-index:2;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
-.ill .w{position:absolute;left:50%;top:42%;width:60px;height:60px;margin:-30px;border-radius:50%;border:3px solid var(--t);opacity:0;animation:wave 2.4s ease-out infinite}
-.ill .w:nth-of-type(2){animation-delay:.8s}
-@keyframes approach{0%{transform:translateX(70px)}55%,100%{transform:translateX(-6px)}}
-.screen{position:absolute;inset:18px 6px 6px;border-radius:14px;background:linear-gradient(#2a2160,#0E1033);padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:.55rem}
-.cover{width:70px;height:70px;border-radius:8px;background:var(--irid)}
-.bar{width:80%;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--t);animation:prog 5s linear infinite}
-@keyframes prog{to{width:100%}}
-.play{width:30px;height:30px;border-radius:50%;background:var(--t);display:grid;place-items:center;color:var(--n);font-size:.8rem;animation:pulse 1.5s infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-/* tabs */
-.tabs{display:inline-flex;border-radius:99px;padding:4px;background:rgba(255,255,255,.7);border:2px solid var(--n)}
-.tabs button{font:700 .95rem 'DM Sans',sans-serif;border:0;background:none;padding:.5rem 1.3rem;border-radius:99px;cursor:pointer;color:var(--n);min-height:44px}
-.tabs button[aria-selected=true]{background:var(--n);color:#fff}
-.panel[hidden]{display:none}
-.note{font-size:.88rem;opacity:.85}
-/* artists */
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;max-width:44rem}
-.chip{font-family:'Orbitron',sans-serif;font-weight:600;font-size:clamp(.62rem,2.9vw,.85rem);text-transform:uppercase;padding:.55rem .8rem;border-radius:12px;background:#fff;border:2px solid #fff;transition:.25s;cursor:default}
-.chip:hover,.chip:focus-visible{background:linear-gradient(115deg,#BFF5F0,#E6D9FF,#FFD3EF,#BFF5F0);border-color:var(--b);box-shadow:0 0 16px rgba(138,77,255,.45);transform:translateY(-2px)}
-.chip.hl{flex-basis:100%;text-transform:none;font-family:'DM Sans',sans-serif;font-size:clamp(.85rem,3.6vw,1rem);border:3px solid transparent;background-image:linear-gradient(#fff,#fff),var(--irid);background-origin:border-box;background-clip:padding-box,border-box}
-/* cta */
-.btns{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.4rem;border-radius:99px;font-weight:700;text-decoration:none;transition:.25s}
-.btn.p{background:var(--n);color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--b)}
-.btn.s2{background:#fff;color:var(--n);border:2px solid var(--n)}
-.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 0 18px rgba(45,91,255,.6)}
-footer{font-size:.85rem;max-width:30em}
-a:focus-visible,button:focus-visible{outline:3px solid var(--b);outline-offset:3px}
-/* dots */
-nav{position:fixed;right:8px;top:50%;translate:0 -50%;display:flex;flex-direction:column;gap:2px;z-index:10}
-nav button{width:24px;height:24px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
-nav button::after{content:"";width:9px;height:9px;border-radius:50%;background:rgba(14,16,51,.3);border:1px solid var(--n);transition:.3s}
-nav button[aria-current=true]::after{background:var(--grad);transform:scale(1.6);border-color:#fff}
-@media(min-width:800px){.s{padding:2rem 4rem}nav{right:18px}.steprow{flex-direction:row}}
-@media(max-height:620px){.num{font-size:4rem}.ill{height:150px}.stage{width:150px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.r{opacity:1;transform:none}}
-</style>
+
+<title>Music NFC</title>
+
+<link rel="stylesheet" href="assets/style.css">
+
 </head>
+
 <body>
-<nav id="dots" aria-label="Secciones"></nav>
-<main>
 
-<section class="s" id="inicio" aria-label="Inicio">
-  <svg class="logo r" viewBox="0 0 64 64" role="img" aria-label="Logo de Diskoroto: círculo degradado con una D mitad rellena">
-    <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19D3C5"/><stop offset=".5" stop-color="#2D5BFF"/><stop offset="1" stop-color="#8A4DFF"/></linearGradient><clipPath id="half"><rect x="0" y="0" width="34" height="64"/></clipPath></defs>
-    <circle cx="32" cy="32" r="32" fill="url(#lg)"/>
-    <path d="M20 16h13a16 16 0 0 1 0 32H20z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M20 16h13a16 16 0 0 1 0 32H20z" fill="#fff" clip-path="url(#half)"/>
-  </svg>
-  <h1 class="r" style="--d:1;font-size:clamp(2rem,11vw,4.2rem)"><span class="grad">Diskoroto</span></h1>
-  <p class="r" style="--d:2">Tienda fanmade de K-pop · Mini CDs</p>
-  <div class="stage r" style="--d:3" role="img" aria-label="MiniCD iridiscente girando con ondas de señal NFC">
-    <!-- REEMPLAZAR CON FOTO REAL DEL MINICD -->
-    <span class="wave"></span><span class="wave"></span><span class="wave"></span><div class="cd"></div>
-  </div>
-  <p class="lema r" style="--d:4">Las mejores cosas vienen en carcasas pequeñas</p>
-  <span class="scroll" aria-hidden="true"></span>
-</section>
+<div id="background"></div>
 
-<section class="s" id="intro" aria-label="Quiénes somos">
-  <h2 class="r">Hecho por fans, para fans</h2>
-  <p class="r" style="--d:1">Diskoroto crea MiniCDs de K-pop con diseños personalizados. Somos fans como tú y trabajamos desde Bogotá.</p>
-  <p class="r" style="--d:2">Enviamos a toda Colombia, para que tu colección llegue a donde estés.</p>
-</section>
+<div class="card">
 
-<section class="s" id="que-es" aria-label="Qué es un MiniCD KPlay">
-  <h2 class="r">Qué es un MiniCD KPlay</h2>
-  <div class="glass r" style="--d:1">
-    <!-- REEMPLAZAR CON FOTO REAL DEL MINICD -->
-    <ul class="list">
-      <li>Carcasa acrílica transparente con photocard.</li>
-      <li>Formato llavero: cuélgalo en tu bolso, tus llaves o tu celular (combínalo con un strap).</li>
-      <li>Edición especial con empaque holográfico.</li>
-    </ul>
-  </div>
-  <p class="key grad r" style="--d:2">Tu álbum favorito, en tu llavero</p>
-</section>
+    <img id="cover">
 
-<section class="s" id="paso1" aria-label="Paso 1">
-  <div class="num r">1</div>
-  <div class="ill r" style="--d:1" role="img" aria-label="MiniCD con chip NFC integrado"><div class="chipcd"><span class="nfc">NFC</span></div></div>
-  <h2 class="r" style="--d:2">Toma tu MiniCD</h2>
-  <p class="r" style="--d:3">Lleva un chip NFC integrado. No necesita batería.</p>
-</section>
+    <h2 id="title"></h2>
 
-<section class="s" id="paso2" aria-label="Paso 2">
-  <div class="num r">2</div>
-  <div class="ill r" style="--d:1" role="img" aria-label="Un MiniCD se acerca a la parte trasera de un celular y emite ondas">
-    <div class="phone"></div><span class="w"></span><span class="w"></span><div class="mini"></div>
-  </div>
-  <h2 class="r" style="--d:2">Acércalo al celular</h2>
-  <p class="r" style="--d:3">Pégalo a la parte trasera de tu celular.</p>
-</section>
+    <p id="artist"></p>
 
-<section class="s" id="paso3" aria-label="Paso 3">
-  <div class="num r">3</div>
-  <div class="ill r" style="--d:1" role="img" aria-label="Pantalla de un reproductor musical con el álbum abierto">
-    <div class="phone"><div class="screen"><div class="cover"></div><span>Tu álbum</span><div class="bar"><i></i></div><div class="play">▶</div></div></div>
-  </div>
-  <h2 class="r" style="--d:2">Se abre tu álbum en Spotify</h2>
-  <p class="r" style="--d:3">Tu celular abre el enlace solo. No instalas nada.</p>
-</section>
+    <p id="status">Abriendo Spotify...</p>
 
-<section class="s" id="compat" aria-label="Compatibilidad">
-  <h2 class="r">Compatibilidad</h2>
-  <div class="tabs r" style="--d:1" role="tablist" aria-label="Sistema del celular">
-    <button role="tab" id="t-a" aria-selected="true" aria-controls="p-a">Android</button>
-    <button role="tab" id="t-i" aria-selected="false" aria-controls="p-i">iPhone</button>
-  </div>
-  <div class="glass r" style="--d:2;max-width:30em">
-    <div class="panel" id="p-a" role="tabpanel" aria-labelledby="t-a">
-      <p>Activa NFC en Ajustes, desbloquea la pantalla y acerca el MiniCD a la zona trasera del celular donde está la antena NFC.</p>
+    <div class="progress">
+
+        <div id="bar"></div>
+
     </div>
-    <div class="panel" id="p-i" role="tabpanel" aria-labelledby="t-i" hidden>
-      <p>Del iPhone XS/XR en adelante no configuras nada. Con la pantalla encendida, acerca el MiniCD a la parte superior trasera. Si tienes un modelo anterior, consúltanos por DM.</p>
-    </div>
-  </div>
-  <p class="note r" style="--d:3">Necesitas un celular con NFC y acceso a Spotify (app o web).</p>
-</section>
 
-<section class="s" id="artistas" aria-label="Artistas disponibles">
-  <h2 class="r">Artistas disponibles</h2>
-  <div class="grid r" style="--d:1">
-    <span class="chip" tabindex="0">Stray Kids (SKZ)</span><span class="chip" tabindex="0">BTS</span><span class="chip" tabindex="0">ENHYPEN</span><span class="chip" tabindex="0">ILLIT</span><span class="chip" tabindex="0">KATSEYE</span><span class="chip" tabindex="0">CORTIS</span><span class="chip" tabindex="0">TXT</span><span class="chip" tabindex="0">SEVENTEEN</span><span class="chip" tabindex="0">aespa</span><span class="chip" tabindex="0">ATEEZ</span><span class="chip" tabindex="0">BLACKPINK</span><span class="chip" tabindex="0">LNGSHOT</span><span class="chip" tabindex="0">NCT</span><span class="chip" tabindex="0">EXO</span><span class="chip" tabindex="0">NewJeans</span><span class="chip" tabindex="0">TWICE</span>
-    <span class="chip hl">¿No está tu artista? Hacemos personalizados.</span>
-  </div>
-</section>
+    <a id="open" class="button">
 
-<section class="s" id="combos" aria-label="Combos y personalización">
-  <h2 class="r">Combos y personalización</h2>
-  <div style="display:grid;gap:.7rem;max-width:30em" class="r">
-    <div class="glass"><span class="pill">Combo</span><p>MiniCD + strap de celular.</p></div>
-    <div class="glass"><span class="pill">Por artista</span><p>Combos armados con tu grupo favorito.</p></div>
-    <div class="glass"><span class="pill">A tu medida</span><p>Diseños personalizados bajo pedido.</p></div>
-  </div>
-</section>
+        Abrir en Spotify
 
-<section class="s" id="entrega" aria-label="Entrega">
-  <h2 class="r">Entrega</h2>
-  <div class="glass r" style="--d:1;max-width:30em">
-    <p><strong>Bogotá:</strong> entrega presencial en puntos acordados.</p>
-    <p style="margin-top:.6rem"><strong>Toda Colombia:</strong> hacemos envíos a cualquier ciudad.</p>
-  </div>
-  <p class="r" style="--d:2">Costos y tiempos se coordinan por DM.</p>
-</section>
+    </a>
 
-<section class="s" id="pedidos" aria-label="Pedidos y contacto">
-  <h2 class="r">Haz tu pedido</h2>
-  <p class="r" style="--d:1">Escríbenos por Instagram y armamos tu MiniCD.</p>
-  <div class="btns r" style="--d:2">
-    <a class="btn p" href="https://www.instagram.com/diskoroto/" target="_blank" rel="noopener">Pedir por Instagram</a>
-    <a class="btn s2" href="https://linktr.ee/diskoroto" target="_blank" rel="noopener">Ver más enlaces</a>
-  </div>
-  <footer class="r" style="--d:3">
-    <p><strong>@diskoroto</strong> · Bogotá, Colombia</p>
-    <p style="margin-top:.4rem">Diskoroto es un emprendimiento fanmade y no está afiliado a los artistas ni a sus agencias.</p>
-  </footer>
-</section>
+</div>
 
-</main>
-<script>
-(function(){
-  var secs=[].slice.call(document.querySelectorAll('.s')),dots=document.getElementById('dots');
-  secs.forEach(function(s,i){
-    var b=document.createElement('button');
-    b.setAttribute('aria-label','Ir a '+s.getAttribute('aria-label'));
-    b.addEventListener('click',function(){s.scrollIntoView({behavior:'smooth'})});
-    dots.appendChild(b);
-  });
-  var btns=dots.children;
-  function mark(i){for(var k=0;k<btns.length;k++){k===i?btns[k].setAttribute('aria-current','true'):btns[k].removeAttribute('aria-current')}}
-  mark(0);
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('in');mark(secs.indexOf(e.target))}
-    });
-  },{threshold:.55});
-  secs.forEach(function(s){io.observe(s)});
-  var tabs=document.querySelectorAll('[role=tab]');
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      tabs.forEach(function(o){
-        var on=o===t;o.setAttribute('aria-selected',on);
-        document.getElementById(o.getAttribute('aria-controls')).hidden=!on;
-      });
-    });
-  });
-})();
-</script>
+<script src="assets/app.js"></script>
+
 </body>
+
 </html>
